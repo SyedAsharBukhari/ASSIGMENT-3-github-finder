@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+#githubfinder{
+    margin-bottom: 20px;
+    padding: 10px;
+}    
+#handlebtn{
+    padding: 10px;
+}
+#main{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}    
+.parents{
+width: 300px;
+background-color: rgb(245, 245, 245);
+overflow: hidden;
+border-radius: 10px;
+box-shadow: 1px 2px 10px gray;
+text-align: center;
+padding-bottom: 10px;
+}
+.parents img{
+width: 100%;
+object-fit: cover;
+background-size: cover;
+}
+</style>
+<body>
+
+
+
+
+<input type="text" placeholder="search github profile" id="githubfinder">
+<button id="handlebtn">search</button>
+
+
+<div id="main">
+
+</div>
+
+
+<script>
+    let handlebtn = document.getElementById("handlebtn");
+    let main2 = document.getElementById("main");
+
+  const searchdata = async (data) => {
+    try {
+        let res = await fetch(`https://api.github.com/search/users?q=${data}`)
+        let response = await res.json();
+        console.log("respnse ====", response);
+        return response?.items;
+    } catch (error) {
+        console.log(error)
+    }
+  }
+
+
+handlebtn.addEventListener("click", async () => {
+    let githubfinder = document.getElementById("githubfinder").value;    
+    console.log(githubfinder)
+           main.innerHTML = ""
+
+    if(githubfinder){
+       let result = await searchdata(githubfinder)
+       result?.map((ele) => {
+        let main = document.createElement("div");
+        main.classList.add("parents")
+        main.innerHTML = `<img src=${ele?.avatar_url} width={100%}/><br/><h1>${ele?.login}</h1><a href=${ele?.html_url}>visit now</a>`
+        main2.appendChild(main)
+    })
+    }
+
+})
+
+
+
+
+</script>
+</body>
+</html>
